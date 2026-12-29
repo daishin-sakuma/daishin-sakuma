@@ -1,4 +1,4 @@
-# Daishin Sakuma
+# Daishin Sakuma / 佐久間大進
 
 ## Skills & Tools
 
