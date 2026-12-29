@@ -1,4 +1,4 @@
-# さくまだいしん / Daishin Sakuma｜2001年〜
+# Daishin Sakuma / 佐久間大進｜2001年〜
 
 ## Skills & Tools
 
