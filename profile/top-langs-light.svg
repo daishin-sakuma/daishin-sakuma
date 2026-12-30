@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="76" role="img" aria-label="TypeScript 37.7%, JavaScript 26.7%, Objective-C 14.0%, CSS 9.3%, C 6.8%, HTML 5.4%">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="76" role="img" aria-label="TypeScript 37.5%, JavaScript 27.1%, Objective-C 13.9%, CSS 9.3%, C 6.8%, HTML 5.4%">
 <style>
 text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif }
 .n { fill: #1f2328; font-weight: 600 }
 .p { fill: #59636e }
 @media (max-width: 480px) { text { font-size: 10px; letter-spacing: -.1px } }
 </style>
-<clipPath id="r"><rect width="100%" height="10" rx="5"/></clipPath>
-<g clip-path="url(#r)"><rect x="0.000%" width="37.704%" height="10" fill="#3178c6"/><rect x="37.704%" width="26.694%" height="10" fill="#f1e05a"/><rect x="64.398%" width="13.989%" height="10" fill="#438eff"/><rect x="78.387%" width="9.349%" height="10" fill="#663399"/><rect x="87.736%" width="6.819%" height="10" fill="#555555"/><rect x="94.555%" width="5.445%" height="10" fill="#e34c26"/></g>
-<svg x="0.000%" y="28" overflow="visible"><circle cx="5" cy="8" r="5" fill="#3178c6"/><text x="15" y="13"><tspan class="n">TypeScript</tspan><tspan class="p" dx="4">37.7%</tspan></text></svg>
-<svg x="33.333%" y="28" overflow="visible"><circle cx="5" cy="8" r="5" fill="#f1e05a"/><text x="15" y="13"><tspan class="n">JavaScript</tspan><tspan class="p" dx="4">26.7%</tspan></text></svg>
-<svg x="66.667%" y="28" overflow="visible"><circle cx="5" cy="8" r="5" fill="#438eff"/><text x="15" y="13"><tspan class="n">Objective-C</tspan><tspan class="p" dx="4">14.0%</tspan></text></svg>
-<svg x="0.000%" y="56" overflow="visible"><circle cx="5" cy="8" r="5" fill="#663399"/><text x="15" y="13"><tspan class="n">CSS</tspan><tspan class="p" dx="4">9.3%</tspan></text></svg>
-<svg x="33.333%" y="56" overflow="visible"><circle cx="5" cy="8" r="5" fill="#555555"/><text x="15" y="13"><tspan class="n">C</tspan><tspan class="p" dx="4">6.8%</tspan></text></svg>
-<svg x="66.667%" y="56" overflow="visible"><circle cx="5" cy="8" r="5" fill="#e34c26"/><text x="15" y="13"><tspan class="n">HTML</tspan><tspan class="p" dx="4">5.4%</tspan></text></svg>
+<mask id="r"><rect width="100%" height="10" rx="5" fill="#fff"/><line x1="37.491%" x2="37.491%" y2="10" stroke="#000" stroke-width="2"/><line x1="64.599%" x2="64.599%" y2="10" stroke="#000" stroke-width="2"/><line x1="78.509%" x2="78.509%" y2="10" stroke="#000" stroke-width="2"/><line x1="87.805%" x2="87.805%" y2="10" stroke="#000" stroke-width="2"/><line x1="94.585%" x2="94.585%" y2="10" stroke="#000" stroke-width="2"/></mask>
+<g mask="url(#r)"><rect x="0.000%" width="37.491%" height="10" fill="#dc01aa"/><rect x="37.491%" width="27.109%" height="10" fill="#f0b400"/><rect x="64.599%" width="13.910%" height="10" fill="#0780c9"/><rect x="78.509%" width="9.296%" height="10" fill="#e75700"/><rect x="87.805%" width="6.781%" height="10" fill="#5d1fe5"/><rect x="94.585%" width="5.415%" height="10" fill="#00aaae"/></g>
+<svg x="0.000%" y="28" overflow="visible"><circle cx="5" cy="8" r="5" fill="#dc01aa"/><text x="15" y="13"><tspan class="n">TypeScript</tspan><tspan class="p" dx="4">37.5%</tspan></text></svg>
+<svg x="33.333%" y="28" overflow="visible"><circle cx="5" cy="8" r="5" fill="#f0b400"/><text x="15" y="13"><tspan class="n">JavaScript</tspan><tspan class="p" dx="4">27.1%</tspan></text></svg>
+<svg x="66.667%" y="28" overflow="visible"><circle cx="5" cy="8" r="5" fill="#0780c9"/><text x="15" y="13"><tspan class="n">Objective-C</tspan><tspan class="p" dx="4">13.9%</tspan></text></svg>
+<svg x="0.000%" y="56" overflow="visible"><circle cx="5" cy="8" r="5" fill="#e75700"/><text x="15" y="13"><tspan class="n">CSS</tspan><tspan class="p" dx="4">9.3%</tspan></text></svg>
+<svg x="33.333%" y="56" overflow="visible"><circle cx="5" cy="8" r="5" fill="#5d1fe5"/><text x="15" y="13"><tspan class="n">C</tspan><tspan class="p" dx="4">6.8%</tspan></text></svg>
+<svg x="66.667%" y="56" overflow="visible"><circle cx="5" cy="8" r="5" fill="#00aaae"/><text x="15" y="13"><tspan class="n">HTML</tspan><tspan class="p" dx="4">5.4%</tspan></text></svg>
 </svg>
