@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 21" preserveAspectRatio="xMinYMid meet">
+<style>
+text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif }
+.n { fill: #f0f6fc; font-weight: 600 }
+.p { fill: #9198a1 }
+</style>
+<path transform="translate(0 5.5)" d="M3 0H7C9.55 0 10 0.45 10 3V7C10 9.55 9.55 10 7 10H3C0.45 10 0 9.55 0 7V3C0 0.45 0.45 0 3 0Z" fill="#ff37ae"/><text x="15" y="15.5"><tspan class="n">TypeScript</tspan><tspan class="p" dx="4">37.4%</tspan></text>
+</svg>

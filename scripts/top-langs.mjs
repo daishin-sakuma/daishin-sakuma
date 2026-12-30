@@ -67,36 +67,35 @@ const pct = (l) => `${((l.size / sum) * 100).toFixed(1)}%`;
 const spare = [...Array(COUNT).keys()].filter((i) => !langs.some((l) => COLOR_OF[l.name] === i));
 for (const l of langs) l.color = COLOR_OF[l.name] ?? spare.shift();
 
-// どの SVG も viewBox を付けず位置を % で決めるので、幅が変わっても文字や角丸の大きさは変わらない。
+// Retina の Firefox は viewBox のない SVG を横に縮めて描くので、どの SVG にも viewBox を付ける。
+// slice と、画像より必ず広い viewBox を組み合わせると、等倍のまま端に寄せて切り抜かれ、角丸やすき間の大きさが幅で変わらない。
+const BAR = 10;
+const WIDE = 4000;
 function renderSegment(i, theme) {
-  const last = i === langs.length - 1;
-  const fill = theme.palette[langs[i].color];
-  // 両端の外側だけを丸め、右どなりとの間に 2px のすき間を空ける。
-  const shape =
-    i === 0
-      ? '<rect width="100%" height="10" rx="5"/><rect x="5" width="100%" height="10"/>'
-      : last
-        ? '<rect width="100%" height="10" rx="5"/><rect x="-5" width="100%" height="10"/>'
-        : '<rect width="100%" height="10"/>';
-  const gap = last ? "" : '<rect x="100%" width="2" height="10" transform="translate(-2)" fill="#000"/>';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="10"><mask id="g"><rect width="100%" height="10" fill="#fff"/>${gap}</mask><g fill="${fill}" mask="url(#g)">${shape}</g></svg>
-`;
+  const last = langs.length - 1;
+  const svg = (width, ratio, shape) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${BAR}" preserveAspectRatio="${ratio}"><path fill="${theme.palette[langs[i].color]}" d="${shape}"/></svg>\n`;
+  if (last === 0) return svg(846, "none", "M5 0H841a5 5 0 0 1 0 10H5A5 5 0 0 1 5 0Z");
+  // 両端は外側だけを丸める。
+  if (i === 0) return svg(WIDE, "xMinYMid slice", `M5 0H${WIDE}V10H5A5 5 0 0 1 5 0Z`);
+  if (i === last) return svg(WIDE, "xMaxYMid slice", `M0 0H${WIDE - 5}a5 5 0 0 1 0 10H0Z`);
+  // 間の棒は左に 2px のすき間を空ける。最後の棒は右端に寄せるので、その手前の棒は右にも空ける。
+  // 両側を空ける棒だけは端に寄せられないので、PC での幅（846px）を基準に伸び縮みさせる。
+  if (i < last - 1) return svg(WIDE, "xMinYMid slice", `M2 0H${WIDE}V10H2Z`);
+  const width = Math.round((langs[i].size / sum) * 846);
+  return svg(width, "none", `M2 0H${width - 2}V10H2Z`);
 }
 
-function renderLegend(theme) {
-  const items = langs.map((l, i) => {
-    const left = ((i % COLUMNS) * 100) / COLUMNS;
-    const y = 5 + Math.floor(i / COLUMNS) * 28;
-    return `<svg x="${left.toFixed(3)}%" y="${y}" overflow="visible"><path transform="translate(0 3)" d="${SWATCH}" fill="${theme.palette[l.color]}"/><text x="15" y="13"><tspan class="n">${esc(l.name)}</tspan><tspan class="p" dx="4">${pct(l)}</tspan></text></svg>`;
-  });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="${Math.ceil(langs.length / COLUMNS) * 28 - 5}">
+// 凡例は言語ごとに別の画像にする。列の幅が足りるうちは等倍で左に寄り、足りなければ文字ごと縮む。
+const ITEM = { width: Math.ceil(Math.max(...langs.map((l) => l.name.length)) * 7.6 + 60), height: 21 };
+function renderLegendItem(l, theme) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ITEM.width} ${ITEM.height}" preserveAspectRatio="xMinYMid meet">
 <style>
 text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif }
 .n { fill: ${theme.name}; font-weight: 600 }
 .p { fill: ${theme.percent} }
-@media (max-width: 480px) { text { font-size: 10px; letter-spacing: -.1px; transform: translateY(-1.4px) } }
 </style>
-${items.join("\n")}
+<path transform="translate(0 5.5)" d="${SWATCH}" fill="${theme.palette[l.color]}"/><text x="15" y="15.5"><tspan class="n">${esc(l.name)}</tspan><tspan class="p" dx="4">${pct(l)}</tspan></text>
 </svg>
 `;
 }
@@ -109,7 +108,13 @@ const bar = langs.map((l, i) => {
   const label = `${esc(l.name)} ${pct(l)}`;
   const width = Math.floor((l.size / sum) * 10000) / 100;
   const link = `https://github.com/${login}?${new URLSearchParams({ tab: "repositories", language: l.name.toLowerCase().replace(/ /g, "-") })}`;
-  return `<a href="${esc(link)}">${picture(`top-langs-${i + 1}`, `width="${width}%" title="${label}" alt="${label}"`)}</a>`;
+  return `<a href="${esc(link)}">${picture(`top-langs-${i + 1}`, `width="${width}%" height="${BAR}" title="${label}" alt="${label}"`)}</a>`;
+});
+
+// 3 つで 1 行。棒と同じく、合計が 100% を超えないようにする。
+const legend = langs.map((l, i) => {
+  const item = picture(`top-langs-legend-${i + 1}`, `width="${Math.floor(10000 / COLUMNS) / 100}%" height="${ITEM.height}" alt="${esc(l.name)} ${pct(l)}"`);
+  return i % COLUMNS === 0 ? `<br />${item}` : item;
 });
 
 const readme = await readFile(README, "utf8");
@@ -119,9 +124,11 @@ if (start < 0 || end < start) throw new Error(`${README} に ${START} と ${END}
 
 await mkdir("profile", { recursive: true });
 for (const [name, theme] of Object.entries(THEMES)) {
-  for (const i of langs.keys()) await writeFile(`profile/top-langs-${i + 1}-${name}.svg`, renderSegment(i, theme));
-  await writeFile(`profile/top-langs-legend-${name}.svg`, renderLegend(theme));
+  for (const [i, l] of langs.entries()) {
+    await writeFile(`profile/top-langs-${i + 1}-${name}.svg`, renderSegment(i, theme));
+    await writeFile(`profile/top-langs-legend-${i + 1}-${name}.svg`, renderLegendItem(l, theme));
+  }
 }
-const block = `<p>${bar.join("")}<br />${picture("top-langs-legend", 'width="100%" alt="言語の割合の凡例"')}</p>`;
+const block = `<p>${bar.join("")}${legend.join("")}</p>`;
 await writeFile(README, `${readme.slice(0, start + START.length)}\n${block}\n${readme.slice(end)}`);
 console.log(langs.map((l) => `${l.name} ${pct(l)}`).join(", "));
