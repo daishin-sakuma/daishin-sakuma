@@ -11,6 +11,13 @@ const THEMES = {
 // palette の何番目の色を使うか。順位が入れ替わっても、言語の色は変えない。
 const COLOR_OF = { TypeScript: 0, JavaScript: 1, "Objective-C": 2, CSS: 3, C: 4, HTML: 5 };
 
+// 10 × 10 の Squircle。円弧の角丸と違い、辺から角へ曲がり方がなめらかに変わる。
+const SWATCH = (() => {
+  const [size, reach, handle] = [10, 3, 0.45]; // 曲がり始める位置と、制御点の角からの距離
+  const [far, near] = [size - reach, size - handle];
+  return `M${reach} 0H${far}C${near} 0 ${size} ${handle} ${size} ${reach}V${far}C${size} ${near} ${near} ${size} ${far} ${size}H${reach}C${handle} ${size} 0 ${near} 0 ${far}V${reach}C0 ${handle} ${handle} 0 ${reach} 0Z`;
+})();
+
 const { GITHUB_TOKEN: token, LOGIN: login } = process.env;
 if (!token || !login) throw new Error("GITHUB_TOKEN と LOGIN が必要です");
 
@@ -70,7 +77,7 @@ function render(theme) {
   const items = langs.map((l, i) => {
     const left = ((i % COLUMNS) * 100) / COLUMNS;
     const y = 40 + Math.floor(i / COLUMNS) * 28;
-    return `<svg x="${left.toFixed(3)}%" y="${y - 12}" overflow="visible"><circle cx="5" cy="8" r="5" fill="${theme.palette[l.color]}"/><text x="15" y="13"><tspan class="n">${esc(l.name)}</tspan><tspan class="p" dx="4">${pct(l)}</tspan></text></svg>`;
+    return `<svg x="${left.toFixed(3)}%" y="${y - 12}" overflow="visible"><path transform="translate(0 3)" d="${SWATCH}" fill="${theme.palette[l.color]}"/><text x="15" y="13"><tspan class="n">${esc(l.name)}</tspan><tspan class="p" dx="4">${pct(l)}</tspan></text></svg>`;
   });
   const height = 28 + Math.ceil(langs.length / COLUMNS) * 28 - 8;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="${height}" role="img" aria-label="${esc(langs.map((l) => `${l.name} ${pct(l)}`).join(", "))}">
@@ -78,7 +85,7 @@ function render(theme) {
 text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif }
 .n { fill: ${theme.name}; font-weight: 600 }
 .p { fill: ${theme.percent} }
-@media (max-width: 480px) { text { font-size: 10px; letter-spacing: -.1px } }
+@media (max-width: 480px) { text { font-size: 10px; letter-spacing: -.1px; transform: translateY(-1.4px) } }
 </style>
 <mask id="r"><rect width="100%" height="10" rx="5" fill="#fff"/>${gaps.join("")}</mask>
 <g mask="url(#r)">${bar.join("")}</g>

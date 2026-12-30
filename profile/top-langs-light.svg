@@ -3,14 +3,14 @@
 text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif }
 .n { fill: #1f2328; font-weight: 600 }
 .p { fill: #59636e }
-@media (max-width: 480px) { text { font-size: 10px; letter-spacing: -.1px } }
+@media (max-width: 480px) { text { font-size: 10px; letter-spacing: -.1px; transform: translateY(-1.4px) } }
 </style>
 <mask id="r"><rect width="100%" height="10" rx="5" fill="#fff"/><line x1="37.491%" x2="37.491%" y2="10" stroke="#000" stroke-width="2"/><line x1="64.599%" x2="64.599%" y2="10" stroke="#000" stroke-width="2"/><line x1="78.509%" x2="78.509%" y2="10" stroke="#000" stroke-width="2"/><line x1="87.805%" x2="87.805%" y2="10" stroke="#000" stroke-width="2"/><line x1="94.585%" x2="94.585%" y2="10" stroke="#000" stroke-width="2"/></mask>
 <g mask="url(#r)"><rect x="0.000%" width="37.491%" height="10" fill="#dc01aa"/><rect x="37.491%" width="27.109%" height="10" fill="#f0b400"/><rect x="64.599%" width="13.910%" height="10" fill="#0780c9"/><rect x="78.509%" width="9.296%" height="10" fill="#e75700"/><rect x="87.805%" width="6.781%" height="10" fill="#5d1fe5"/><rect x="94.585%" width="5.415%" height="10" fill="#00aaae"/></g>
-<svg x="0.000%" y="28" overflow="visible"><circle cx="5" cy="8" r="5" fill="#dc01aa"/><text x="15" y="13"><tspan class="n">TypeScript</tspan><tspan class="p" dx="4">37.5%</tspan></text></svg>
-<svg x="33.333%" y="28" overflow="visible"><circle cx="5" cy="8" r="5" fill="#f0b400"/><text x="15" y="13"><tspan class="n">JavaScript</tspan><tspan class="p" dx="4">27.1%</tspan></text></svg>
-<svg x="66.667%" y="28" overflow="visible"><circle cx="5" cy="8" r="5" fill="#0780c9"/><text x="15" y="13"><tspan class="n">Objective-C</tspan><tspan class="p" dx="4">13.9%</tspan></text></svg>
-<svg x="0.000%" y="56" overflow="visible"><circle cx="5" cy="8" r="5" fill="#e75700"/><text x="15" y="13"><tspan class="n">CSS</tspan><tspan class="p" dx="4">9.3%</tspan></text></svg>
-<svg x="33.333%" y="56" overflow="visible"><circle cx="5" cy="8" r="5" fill="#5d1fe5"/><text x="15" y="13"><tspan class="n">C</tspan><tspan class="p" dx="4">6.8%</tspan></text></svg>
-<svg x="66.667%" y="56" overflow="visible"><circle cx="5" cy="8" r="5" fill="#00aaae"/><text x="15" y="13"><tspan class="n">HTML</tspan><tspan class="p" dx="4">5.4%</tspan></text></svg>
+<svg x="0.000%" y="28" overflow="visible"><path transform="translate(0 3)" d="M3 0H7C9.55 0 10 0.45 10 3V7C10 9.55 9.55 10 7 10H3C0.45 10 0 9.55 0 7V3C0 0.45 0.45 0 3 0Z" fill="#dc01aa"/><text x="15" y="13"><tspan class="n">TypeScript</tspan><tspan class="p" dx="4">37.5%</tspan></text></svg>
+<svg x="33.333%" y="28" overflow="visible"><path transform="translate(0 3)" d="M3 0H7C9.55 0 10 0.45 10 3V7C10 9.55 9.55 10 7 10H3C0.45 10 0 9.55 0 7V3C0 0.45 0.45 0 3 0Z" fill="#f0b400"/><text x="15" y="13"><tspan class="n">JavaScript</tspan><tspan class="p" dx="4">27.1%</tspan></text></svg>
+<svg x="66.667%" y="28" overflow="visible"><path transform="translate(0 3)" d="M3 0H7C9.55 0 10 0.45 10 3V7C10 9.55 9.55 10 7 10H3C0.45 10 0 9.55 0 7V3C0 0.45 0.45 0 3 0Z" fill="#0780c9"/><text x="15" y="13"><tspan class="n">Objective-C</tspan><tspan class="p" dx="4">13.9%</tspan></text></svg>
+<svg x="0.000%" y="56" overflow="visible"><path transform="translate(0 3)" d="M3 0H7C9.55 0 10 0.45 10 3V7C10 9.55 9.55 10 7 10H3C0.45 10 0 9.55 0 7V3C0 0.45 0.45 0 3 0Z" fill="#e75700"/><text x="15" y="13"><tspan class="n">CSS</tspan><tspan class="p" dx="4">9.3%</tspan></text></svg>
+<svg x="33.333%" y="56" overflow="visible"><path transform="translate(0 3)" d="M3 0H7C9.55 0 10 0.45 10 3V7C10 9.55 9.55 10 7 10H3C0.45 10 0 9.55 0 7V3C0 0.45 0.45 0 3 0Z" fill="#5d1fe5"/><text x="15" y="13"><tspan class="n">C</tspan><tspan class="p" dx="4">6.8%</tspan></text></svg>
+<svg x="66.667%" y="56" overflow="visible"><path transform="translate(0 3)" d="M3 0H7C9.55 0 10 0.45 10 3V7C10 9.55 9.55 10 7 10H3C0.45 10 0 9.55 0 7V3C0 0.45 0.45 0 3 0Z" fill="#00aaae"/><text x="15" y="13"><tspan class="n">HTML</tspan><tspan class="p" dx="4">5.4%</tspan></text></svg>
 </svg>
