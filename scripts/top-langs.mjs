@@ -4,8 +4,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 const COUNT = 6;
 const COLUMNS = 3;
 const THEMES = {
-  light: { name: "#1f2328", percent: "#59636e", palette: ["#dc01aa", "#f0b400", "#0780c9", "#e75700", "#5d1fe5", "#00aaae"] },
-  dark: { name: "#f0f6fc", percent: "#9198a1", palette: ["#fc2dc5", "#ffd21f", "#1fa6ff", "#ff763b", "#7f69fe", "#0be6ec"] },
+  light: { name: "#1f2328", percent: "#59636e", palette: ["#d8008e", "#e9960d", "#6113d5", "#00adb4", "#db2d27", "#0071c3"] },
+  dark: { name: "#f0f6fc", percent: "#9198a1", palette: ["#ff37ae", "#ffa92b", "#8558fe", "#1be5ee", "#fe564a", "#319cfc"] },
 };
 
 // palette の何番目の色を使うか。順位が入れ替わっても、言語の色は変えない。
