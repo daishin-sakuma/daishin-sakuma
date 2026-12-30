@@ -19,27 +19,27 @@
 <p>
   <a href="https://tapvault.jp"><img align="left" width="48" height="48" src="./profile/apps/tapvault.png" alt="TapVault のアイコン" /></a>
   <a href="https://tapvault.jp"><b>TapVault</b></a><br />
-  Password manager and encrypted snippets · Web
+  Password manager and snippets
 </p>
 <p>
   <a href="https://ballistics-audio.vercel.app"><img align="left" width="48" height="48" src="./profile/apps/ballistics.png" alt="Ballistics のアイコン" /></a>
   <a href="https://ballistics-audio.vercel.app"><b>Ballistics</b></a><br />
-  VU and loudness meter · macOS
+  VU and loudness meter for macOS
 </p>
 <p>
   <a href="https://preflight-pro.vercel.app"><img align="left" width="48" height="48" src="./profile/apps/preflight-pro.png" alt="Preflight Pro のアイコン" /></a>
   <a href="https://preflight-pro.vercel.app"><b>Preflight Pro</b></a><br />
-  Print data check and proofing · Web
+  Print data check and proofing
 </p>
 <p>
   <a href="https://relative-luminous-color-wheel.vercel.app"><img align="left" width="48" height="48" src="./profile/apps/color-wheel.png" alt="Relative Luminous Color Picker のアイコン" /></a>
   <a href="https://relative-luminous-color-wheel.vercel.app"><b>Relative Luminous Color Picker</b></a><br />
-  Accessible color picker and contrast checker · Web
+  Accessible color picker
 </p>
 <p>
   <a href="https://prorsus.vercel.app"><img align="left" width="48" height="48" src="./profile/apps/pastable.png" alt="Pastable のアイコン" /></a>
   <a href="https://prorsus.vercel.app"><b>Pastable</b></a><br />
-  Cleans up text copied from PDFs and images · Web
+  Clean text from PDFs and images
 </p>
 
 ### Most Used Languages
