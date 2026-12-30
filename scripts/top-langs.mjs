@@ -1,8 +1,12 @@
-// 公開リポジトリ（フォークを除く）の言語の割合を、SVG のカードにする。
-import { mkdir, writeFile } from "node:fs/promises";
+// 公開リポジトリ（フォークを除く）の言語の割合を、README のグラフにする。
+// 言語ごとにツールチップを出せるよう、棒は言語ごとに別の画像にして並べる。
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const COUNT = 6;
 const COLUMNS = 3;
+const README = "README.md";
+const START = "<!-- top-langs:start -->";
+const END = "<!-- top-langs:end -->";
 const THEMES = {
   light: { name: "#1f2328", percent: "#59636e", palette: ["#d8008e", "#e9960d", "#6113d5", "#00adb4", "#db2d27", "#0071c3"] },
   dark: { name: "#f0f6fc", percent: "#9198a1", palette: ["#ff37ae", "#ffa92b", "#8558fe", "#1be5ee", "#fe564a", "#319cfc"] },
@@ -63,39 +67,61 @@ const pct = (l) => `${((l.size / sum) * 100).toFixed(1)}%`;
 const spare = [...Array(COUNT).keys()].filter((i) => !langs.some((l) => COLOR_OF[l.name] === i));
 for (const l of langs) l.color = COLOR_OF[l.name] ?? spare.shift();
 
-// viewBox を付けず位置を % で決めるので、幅が変わっても文字の大きさは変わらない。
-function render(theme) {
-  let x = 0;
-  const gaps = [];
-  const bar = langs.map((l) => {
-    const w = (l.size / sum) * 100;
-    const rect = `<rect x="${x.toFixed(3)}%" width="${w.toFixed(3)}%" height="10" fill="${theme.palette[l.color]}"/>`;
-    if (x > 0) gaps.push(`<line x1="${x.toFixed(3)}%" x2="${x.toFixed(3)}%" y2="10" stroke="#000" stroke-width="2"/>`);
-    x += w;
-    return rect;
-  });
+// どの SVG も viewBox を付けず位置を % で決めるので、幅が変わっても文字や角丸の大きさは変わらない。
+function renderSegment(i, theme) {
+  const last = i === langs.length - 1;
+  const fill = theme.palette[langs[i].color];
+  // 両端の外側だけを丸め、右どなりとの間に 2px のすき間を空ける。
+  const shape =
+    i === 0
+      ? '<rect width="100%" height="10" rx="5"/><rect x="5" width="100%" height="10"/>'
+      : last
+        ? '<rect width="100%" height="10" rx="5"/><rect x="-5" width="100%" height="10"/>'
+        : '<rect width="100%" height="10"/>';
+  const gap = last ? "" : '<rect x="100%" width="2" height="10" transform="translate(-2)" fill="#000"/>';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="10"><mask id="g"><rect width="100%" height="10" fill="#fff"/>${gap}</mask><g fill="${fill}" mask="url(#g)">${shape}</g></svg>
+`;
+}
+
+function renderLegend(theme) {
   const items = langs.map((l, i) => {
     const left = ((i % COLUMNS) * 100) / COLUMNS;
-    const y = 40 + Math.floor(i / COLUMNS) * 28;
-    return `<svg x="${left.toFixed(3)}%" y="${y - 12}" overflow="visible"><path transform="translate(0 3)" d="${SWATCH}" fill="${theme.palette[l.color]}"/><text x="15" y="13"><tspan class="n">${esc(l.name)}</tspan><tspan class="p" dx="4">${pct(l)}</tspan></text></svg>`;
+    const y = 5 + Math.floor(i / COLUMNS) * 28;
+    return `<svg x="${left.toFixed(3)}%" y="${y}" overflow="visible"><path transform="translate(0 3)" d="${SWATCH}" fill="${theme.palette[l.color]}"/><text x="15" y="13"><tspan class="n">${esc(l.name)}</tspan><tspan class="p" dx="4">${pct(l)}</tspan></text></svg>`;
   });
-  const height = 28 + Math.ceil(langs.length / COLUMNS) * 28 - 8;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="${height}" role="img" aria-label="${esc(langs.map((l) => `${l.name} ${pct(l)}`).join(", "))}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="${Math.ceil(langs.length / COLUMNS) * 28 - 5}">
 <style>
 text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif }
 .n { fill: ${theme.name}; font-weight: 600 }
 .p { fill: ${theme.percent} }
 @media (max-width: 480px) { text { font-size: 10px; letter-spacing: -.1px; transform: translateY(-1.4px) } }
 </style>
-<mask id="r"><rect width="100%" height="10" rx="5" fill="#fff"/>${gaps.join("")}</mask>
-<g mask="url(#r)">${bar.join("")}</g>
 ${items.join("\n")}
 </svg>
 `;
 }
 
+const picture = (file, attrs) =>
+  `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/${file}-dark.svg" /><img src="./profile/${file}-light.svg" ${attrs} /></picture>`;
+
+// 合計が 100% を超えると折り返すので切り捨てる。画像の間に空白が入ってもずれるので、1 行につなげる。
+const bar = langs.map((l, i) => {
+  const label = `${esc(l.name)} ${pct(l)}`;
+  const width = Math.floor((l.size / sum) * 10000) / 100;
+  const link = `https://github.com/${login}?${new URLSearchParams({ tab: "repositories", language: l.name.toLowerCase().replace(/ /g, "-") })}`;
+  return `<a href="${esc(link)}">${picture(`top-langs-${i + 1}`, `width="${width}%" title="${label}" alt="${label}"`)}</a>`;
+});
+
+const readme = await readFile(README, "utf8");
+const start = readme.indexOf(START);
+const end = readme.indexOf(END);
+if (start < 0 || end < start) throw new Error(`${README} に ${START} と ${END} が必要です`);
+
 await mkdir("profile", { recursive: true });
 for (const [name, theme] of Object.entries(THEMES)) {
-  await writeFile(`profile/top-langs-${name}.svg`, render(theme));
+  for (const i of langs.keys()) await writeFile(`profile/top-langs-${i + 1}-${name}.svg`, renderSegment(i, theme));
+  await writeFile(`profile/top-langs-legend-${name}.svg`, renderLegend(theme));
 }
+const block = `<p>${bar.join("")}<br />${picture("top-langs-legend", 'width="100%" alt="言語の割合の凡例"')}</p>`;
+await writeFile(README, `${readme.slice(0, start + START.length)}\n${block}\n${readme.slice(end)}`);
 console.log(langs.map((l) => `${l.name} ${pct(l)}`).join(", "));
