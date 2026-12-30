@@ -1,14 +1,12 @@
-// ListenBrainz の再生履歴から、最近聴いた曲を SVG のカードにする。
-import { mkdir, writeFile } from "node:fs/promises";
+// ListenBrainz の再生履歴から、最近聴いた曲を README に文字で書き込む。
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
 const COUNT = 3;
-const ROW = 64;
-const ART = 48;
-const THEMES = {
-  light: { title: "#1f2328", sub: "#59636e", art: "#eff2f5" },
-  dark: { title: "#f0f6fc", sub: "#9198a1", art: "#212830" },
-};
+const README = "README.md";
+const COVERS = "profile/covers";
+const START = "<!-- recently-played:start -->";
+const END = "<!-- recently-played:end -->";
 
 async function get(url) {
   for (let attempt = 1; ; attempt++) {
@@ -23,32 +21,26 @@ async function get(url) {
   }
 }
 
-// <img> で読み込む SVG は外の画像を取りに行けないので、ジャケットは中に埋め込む。
+// 角を丸めるために SVG で包む。<img> で読み込む SVG は外の画像を取りに行けないので、中に埋め込む。
 async function cover({ caa_id: id, caa_release_mbid: release } = {}) {
   if (!id || !release) return null;
   try {
     const res = await get(`https://coverartarchive.org/release/${release}/${id}-250.jpg`);
     if (!res.ok) return null;
-    return `data:image/jpeg;base64,${Buffer.from(await res.arrayBuffer()).toString("base64")}`;
+    const data = Buffer.from(await res.arrayBuffer()).toString("base64");
+    return { name: `${Number(id)}.svg`, body: `<clipPath id="r"><rect width="48" height="48" rx="6"/></clipPath><image href="data:image/jpeg;base64,${data}" width="48" height="48" preserveAspectRatio="xMidYMid slice" clip-path="url(#r)"/>` };
   } catch (error) {
     console.warn(`ジャケットを取得できません: ${error.message}`);
     return null;
   }
 }
 
-const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`).replace(/[\u0000-\u001f]/g, " ");
+const NO_COVER = {
+  name: "none.svg",
+  body: '<rect width="48" height="48" rx="6" fill="#818b98" fill-opacity=".2"/><path d="M20 32V17l12-3v15" fill="none" stroke="#818b98" stroke-width="2"/><circle cx="17" cy="32" r="3" fill="#818b98"/><circle cx="29" cy="29" r="3" fill="#818b98"/>',
+};
 
-// 全角と幅の広い字を 2、大文字を 1.4、ほかを 1 と数えて、収まらない分を省く。
-function clip(s, max) {
-  let width = 0;
-  let out = "";
-  for (const c of s) {
-    width += c.codePointAt(0) > 0x2e7f || /[MW@]/.test(c) ? 2 : /[A-Z]/.test(c) ? 1.4 : 1;
-    if (width > max) return `${out.trimEnd()}…`;
-    out += c;
-  }
-  return s;
-}
+const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`).replace(/[\u0000-\u001f]/g, " ");
 
 const date = new Intl.DateTimeFormat("ja-JP", {
   timeZone: "Asia/Tokyo",
@@ -58,28 +50,16 @@ const date = new Intl.DateTimeFormat("ja-JP", {
   minute: "2-digit",
 });
 
-// viewBox を付けず右端を % で決めるので、幅が変わっても文字の大きさは変わらない。
-export function render(tracks, theme) {
-  const rows = tracks.map((t, i) => {
-    const line = (cls, y, s) =>
-      `<text class="${cls} wide" x="62" y="${y}">${esc(clip(s, 60))}</text><text class="${cls} narrow" x="62" y="${y}">${esc(clip(s, 24))}</text>`;
-    const art = t.art
-      ? `<image href="${t.art}" width="${ART}" height="${ART}" preserveAspectRatio="xMidYMid slice" clip-path="url(#r)"/>`
-      : `<rect width="${ART}" height="${ART}" rx="6" fill="${theme.art}"/><path d="M20 32V17l12-3v15" fill="none" stroke="${theme.sub}" stroke-width="2"/><circle cx="17" cy="32" r="3" fill="${theme.sub}"/><circle cx="29" cy="29" r="3" fill="${theme.sub}"/>`;
-    return `<svg y="${i * ROW}" width="100%" height="${ART}">${art}${line("t", 20, t.title)}${line("s", 39, t.artist)}<text class="s" x="100%" y="29" text-anchor="end">${date.format(t.at * 1000)}</text></svg>`;
-  });
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="${tracks.length * ROW - (ROW - ART)}" role="img" aria-label="${esc(tracks.map((t) => `${t.title} - ${t.artist}`).join(", "))}">
-<style>
-text { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Noto Sans JP", Helvetica, Arial, sans-serif }
-.t { fill: ${theme.title}; font-weight: 600 }
-.s { fill: ${theme.sub}; font-size: 13px }
-.narrow { display: none }
-@media (max-width: 560px) { .wide { display: none } .narrow { display: inline } }
-</style>
-<clipPath id="r"><rect width="${ART}" height="${ART}" rx="6"/></clipPath>
-${rows.join("\n")}
-</svg>
-`;
+export function render(tracks) {
+  return tracks
+    .map(
+      (t) => `<p>
+  <img align="left" width="48" height="48" src="./${COVERS}/${t.art.name}" alt="" />
+  <b>${esc(t.title)}</b><br />
+  ${esc(t.artist)} · ${date.format(t.at * 1000)}
+</p>`,
+    )
+    .join("\n");
 }
 
 async function main() {
@@ -89,7 +69,7 @@ async function main() {
   if (!res.ok) throw new Error(`ListenBrainz: ${res.status}`);
   const { listens } = (await res.json()).payload;
   if (listens.length === 0) {
-    console.log("再生履歴がないので、カードは変えません");
+    console.log("再生履歴がないので、README は変えません");
     return;
   }
   const tracks = await Promise.all(
@@ -97,14 +77,20 @@ async function main() {
       at,
       title: m.track_name,
       artist: m.artist_name,
-      art: await cover(m.mbid_mapping ?? undefined),
+      art: (await cover(m.mbid_mapping ?? undefined)) ?? NO_COVER,
     })),
   );
-  await mkdir("profile", { recursive: true });
-  for (const [name, theme] of Object.entries(THEMES)) {
-    await writeFile(`profile/recently-played-${name}.svg`, render(tracks, theme));
+  const readme = await readFile(README, "utf8");
+  const start = readme.indexOf(START);
+  const end = readme.indexOf(END);
+  if (start < 0 || end < start) throw new Error(`${README} に ${START} と ${END} が必要です`);
+  await writeFile(README, `${readme.slice(0, start + START.length)}\n${render(tracks)}\n${readme.slice(end)}`);
+  await rm(COVERS, { recursive: true, force: true });
+  await mkdir(COVERS, { recursive: true });
+  for (const { art } of tracks) {
+    await writeFile(`${COVERS}/${art.name}`, `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">${art.body}</svg>\n`);
   }
-  for (const t of tracks) console.log(`${date.format(t.at * 1000)} ${t.title} - ${t.artist} (${t.art ? "ジャケットあり" : "ジャケットなし"})`);
+  for (const t of tracks) console.log(`${date.format(t.at * 1000)} ${t.title} - ${t.artist} (${t.art === NO_COVER ? "ジャケットなし" : "ジャケットあり"})`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) await main();

@@ -25,12 +25,18 @@
 </p>
 
 ### Recently Played
+<!-- recently-played:start -->
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./profile/recently-played-dark.svg" />
-    <img src="./profile/recently-played-light.svg" width="100%" alt="Recently Played" />
-  </picture>
+  <img align="left" width="48" height="48" src="./profile/covers/none.svg" alt="" />
+  <b>スペース・カウボーイ</b><br />
+  ジャミロクワイ · 12/30 21:40
 </p>
+<p>
+  <img align="left" width="48" height="48" src="./profile/covers/20655141558.svg" alt="" />
+  <b>Feel It Still</b><br />
+  Portugal The Man · 12/30 21:37
+</p>
+<!-- recently-played:end -->
 
 ### Portfolio
 [fxx.huruike.com](https://fxx.huruike.com)
