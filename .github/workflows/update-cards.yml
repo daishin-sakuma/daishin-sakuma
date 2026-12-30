@@ -5,6 +5,9 @@ on:
     - cron: "17 18 * * *" # 毎日 3:17 (JST)
   workflow_dispatch:
 
+concurrency:
+  group: profile-cards
+
 permissions:
   contents: write
 
@@ -24,7 +27,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
+          git add profile/top-langs-*.svg
           git diff --cached --quiet && exit 0
           git commit -m "Update top languages card"
+          git pull --rebase
           git push

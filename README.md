@@ -24,5 +24,13 @@
   </picture>
 </p>
 
+### Recently Played
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/recently-played-dark.svg" />
+    <img src="./profile/recently-played-light.svg" width="100%" alt="Recently Played" />
+  </picture>
+</p>
+
 ### Portfolio
 [fxx.huruike.com](https://fxx.huruike.com)
