@@ -1,24 +1,79 @@
 // ListenBrainz の再生履歴から、最近聴いた曲を README に文字で書き込む。
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { compare, isJapanese, normalize, stripNote } from "./names.mjs";
 
 const COUNT = 3;
 const README = "README.md";
 const COVERS = "profile/covers";
+const CACHE = "profile/recently-played.json";
 const START = "<!-- recently-played:start -->";
 const END = "<!-- recently-played:end -->";
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function get(url) {
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
+      const res = await fetch(url, {
+        headers: { "user-agent": "profile-recently-played/1.0" },
+        signal: AbortSignal.timeout(20000),
+      });
       if (res.ok || res.status === 404) return res;
       throw new Error(`${res.status} ${url}`);
     } catch (error) {
-      if (attempt === 3) throw error;
-      await new Promise((resolve) => setTimeout(resolve, attempt * 5000));
+      if (attempt === 4) throw error;
+      await sleep(attempt * 4000);
     }
   }
+}
+
+async function getJson(url) {
+  const res = await get(url);
+  return res.ok ? res.json() : null;
+}
+
+// iTunes の日本の検索は、カタカナ表記でも洋楽を見つけられる。
+async function searchITunes(title, artist) {
+  const query = new URLSearchParams({ term: `${title} ${artist}`, country: "JP", media: "music", entity: "song", lang: "ja_jp", limit: "10" });
+  const results = (await getJson(`https://itunes.apple.com/search?${query}`))?.results ?? [];
+  const usable = results
+    .map((hit) => ({ hit, sameTitle: compare(stripNote(title), stripNote(hit.trackName ?? "")), sameArtist: compare(artist, hit.artistName ?? "") }))
+    .filter((r) => r.sameTitle !== false && r.sameArtist !== false);
+  return usable.find((r) => r.sameTitle) ?? usable[0] ?? null;
+}
+
+// MusicBrainz のアーティスト名は原語で書かれている。国が分からなければ null を返す。
+async function findArtist(name) {
+  await sleep(1100); // 1 秒に 1 回までの決まり
+  const phrase = `"${name.replace(/["\\]/g, " ")}"`;
+  const query = new URLSearchParams({ query: `artist:${phrase} OR alias:${phrase}`, fmt: "json", limit: "10" });
+  const { artists = [] } = (await getJson(`https://musicbrainz.org/ws/2/artist?${query}`)) ?? {};
+  const same = artists.filter((a) => [a.name, a["sort-name"], ...(a.aliases ?? []).map((x) => x.name)].some((n) => n && normalize(n) === normalize(name)));
+  if (same.some((a) => a.country === "JP" || a.area?.name === "Japan" || (!a.country && isJapanese(a.name)))) return { japanese: true };
+  const foreign = same.find((a) => a.country);
+  return foreign ? { japanese: false, name: foreign.name } : null;
+}
+
+// 海外のアーティストだと確かめられた曲だけ、原語の表記にする。
+async function originalNames(title, artist, found) {
+  if (!isJapanese(title) && !isJapanese(artist)) return { title, artist };
+  const us = found && (await getJson(`https://itunes.apple.com/lookup?id=${found.hit.trackId}&country=US`))?.results?.[0];
+  const first = (s) => s.split(/\s*(?:&|,|、|×|\bfeat\.?|\bwith\b)\s*/i)[0];
+  let origin = await findArtist(artist);
+  let name = origin?.name;
+  for (const other of new Set([us?.artistName, first(artist), us && first(us.artistName)])) {
+    if (origin) break;
+    if (!other || other === artist) continue;
+    origin = await findArtist(other);
+    name = us?.artistName;
+  }
+  if (!origin || origin.japanese) return { title, artist };
+  const candidate = found?.sameTitle ? [us?.trackName, found.hit.trackName].find((t) => t && !isJapanese(t)) : null;
+  return {
+    title: isJapanese(title) && candidate ? (stripNote(title) === title ? stripNote(candidate) : candidate) : title,
+    artist: name ?? artist,
+  };
 }
 
 // 角を丸めるために SVG で包む。<img> で読み込む SVG は外の画像を取りに行けないので、中に埋め込む。
@@ -29,49 +84,38 @@ async function embed(name, url) {
   return { name, body: `<clipPath id="r"><rect width="48" height="48" rx="6"/></clipPath><image href="data:image/jpeg;base64,${data}" width="48" height="48" preserveAspectRatio="xMidYMid slice" clip-path="url(#r)"/>` };
 }
 
-async function fromCoverArtArchive({ mbid_mapping: mapping }) {
-  const { caa_id: id, caa_release_mbid: release } = mapping ?? {};
-  if (!id || !release) return null;
-  return embed(`${Number(id)}.svg`, `https://coverartarchive.org/release/${release}/${id}-250.jpg`);
-}
-
-const normalize = (s) => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-const isJapanese = (s) => /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(s);
-
-// 「ジャミロクワイ」と「Jamiroquai」のように文字の種類が違うと比べられないので、検索の結果を信じる。
-export function matches(a, b) {
-  if (isJapanese(a) !== isJapanese(b)) return true;
-  const [x, y] = [normalize(a), normalize(b)];
-  return x !== "" && y !== "" && (x.includes(y) || y.includes(x));
-}
-
-// ListenBrainz が照合できない、カタカナ表記の洋楽などのための予備。
-async function fromITunes({ track_name: title, artist_name: artist }) {
-  const query = new URLSearchParams({ term: `${title} ${artist}`, country: "JP", media: "music", entity: "song", lang: "ja_jp", limit: "10" });
-  const res = await get(`https://itunes.apple.com/search?${query}`);
-  if (!res.ok) return null;
-  const { results } = await res.json();
-  const hit = results.find((r) => r.artworkUrl100 && matches(title, r.trackName) && matches(artist, r.artistName));
-  if (!hit) return null;
-  return embed(`itunes-${Number(hit.collectionId)}.svg`, hit.artworkUrl100.replace("100x100bb", "200x200bb"));
-}
-
-async function cover(track) {
-  for (const find of [fromCoverArtArchive, fromITunes]) {
-    try {
-      const art = await find(track);
-      if (art) return art;
-    } catch (error) {
-      console.warn(`ジャケットを取得できません: ${error.message}`);
-    }
-  }
-  return NO_COVER;
-}
-
 const NO_COVER = {
   name: "none.svg",
   body: '<rect width="48" height="48" rx="6" fill="#818b98" fill-opacity=".2"/><path d="M20 32V17l12-3v15" fill="none" stroke="#818b98" stroke-width="2"/><circle cx="17" cy="32" r="3" fill="#818b98"/><circle cx="29" cy="29" r="3" fill="#818b98"/>',
 };
+
+export async function resolve({ track_name: title, artist_name: artist, mbid_mapping: mapping }) {
+  let complete = true;
+  const attempt = async (fallback, run) => {
+    try {
+      return await run();
+    } catch (error) {
+      console.warn(`${title}: ${error.message}`);
+      complete = false;
+      return fallback;
+    }
+  };
+
+  let art = null;
+  const { caa_id: id, caa_release_mbid: release } = mapping ?? {};
+  if (id && release) art = await attempt(null, () => embed(`${Number(id)}.svg`, `https://coverartarchive.org/release/${release}/${id}-250.jpg`));
+
+  // ListenBrainz が照合できた曲は、原語の表記も付いてくる。
+  const credit = mapping?.artists?.map((a) => a.artist_credit_name + (a.join_phrase ?? "")).join("");
+  const mapped = mapping?.recording_name && credit ? { title: mapping.recording_name, artist: credit } : null;
+
+  const found = art && mapped ? null : await attempt(null, () => searchITunes(title, artist));
+  if (!art && found?.hit.artworkUrl100) {
+    art = await attempt(null, () => embed(`itunes-${Number(found.hit.collectionId)}.svg`, found.hit.artworkUrl100.replace("100x100bb", "200x200bb")));
+  }
+  const names = mapped ?? (await attempt({ title, artist }, () => originalNames(title, artist, found)));
+  return { ...names, art: art ?? NO_COVER, complete };
+}
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`).replace(/[\u0000-\u001f]/g, " ");
 
@@ -89,7 +133,7 @@ export function render(tracks) {
   return tracks
     .map(
       (t) => `<p>
-  <a href="${esc(searchUrl(t))}"><img align="left" width="48" height="48" src="./${COVERS}/${t.art.name}" alt="${esc(t.title)} のジャケット" /></a>
+  <a href="${esc(searchUrl(t))}"><img align="left" width="48" height="48" src="./${COVERS}/${t.cover}" alt="${esc(t.title)} のジャケット" /></a>
   <a href="${esc(searchUrl(t))}"><b>${esc(t.title)}</b></a><br />
   ${esc(t.artist)} · ${date.format(t.at * 1000)}
 </p>`,
@@ -100,32 +144,42 @@ export function render(tracks) {
 async function main() {
   const user = process.env.LISTENBRAINZ_USER;
   if (!user) throw new Error("LISTENBRAINZ_USER が必要です");
-  const res = await get(`https://api.listenbrainz.org/1/user/${encodeURIComponent(user)}/listens?count=${COUNT}`);
-  if (!res.ok) throw new Error(`ListenBrainz: ${res.status}`);
-  const { listens } = (await res.json()).payload;
+  const { listens } = (await getJson(`https://api.listenbrainz.org/1/user/${encodeURIComponent(user)}/listens?count=${COUNT}`)).payload;
   if (listens.length === 0) {
     console.log("再生履歴がないので、README は変えません");
     return;
   }
-  const tracks = await Promise.all(
-    listens.map(async ({ listened_at: at, track_metadata: m }) => ({
-      at,
-      title: m.track_name,
-      artist: m.artist_name,
-      art: await cover(m),
-    })),
-  );
+
   const readme = await readFile(README, "utf8");
   const start = readme.indexOf(START);
   const end = readme.indexOf(END);
   if (start < 0 || end < start) throw new Error(`${README} に ${START} と ${END} が必要です`);
-  await writeFile(README, `${readme.slice(0, start + START.length)}\n${render(tracks)}\n${readme.slice(end)}`);
-  await rm(COVERS, { recursive: true, force: true });
+
+  // 一度調べた曲は使い回す。毎回調べると、通信の失敗で表記が行き来してしまう。
+  const cache = JSON.parse(await readFile(CACHE, "utf8").catch(() => "{}"));
   await mkdir(COVERS, { recursive: true });
-  for (const { art } of tracks) {
-    await writeFile(`${COVERS}/${art.name}`, `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">${art.body}</svg>\n`);
+  const files = new Set(await readdir(COVERS));
+  const next = {};
+  const tracks = [];
+  for (const { listened_at: at, track_metadata: m } of listens) {
+    const key = [m.track_name, m.artist_name, m.mbid_mapping?.recording_mbid ?? ""].join("\t");
+    let entry = next[key] ?? cache[key];
+    if (!entry || !files.has(entry.cover)) {
+      const { title, artist, art, complete } = await resolve(m);
+      await writeFile(`${COVERS}/${art.name}`, `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">${art.body}</svg>\n`);
+      files.add(art.name);
+      entry = { title, artist, cover: art.name };
+      if (complete) next[key] = entry;
+    } else {
+      next[key] = entry;
+    }
+    tracks.push({ at, ...entry });
   }
-  for (const t of tracks) console.log(`${date.format(t.at * 1000)} ${t.title} - ${t.artist} (${t.art.name})`);
+
+  await writeFile(README, `${readme.slice(0, start + START.length)}\n${render(tracks)}\n${readme.slice(end)}`);
+  await writeFile(CACHE, `${JSON.stringify(next, null, 2)}\n`);
+  for (const file of files) if (!tracks.some((t) => t.cover === file)) await rm(`${COVERS}/${file}`);
+  for (const t of tracks) console.log(`${date.format(t.at * 1000)} ${t.title} - ${t.artist} (${t.cover})`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) await main();

@@ -25,19 +25,19 @@
 ### Recently Played
 <!-- recently-played:start -->
 <p>
+  <a href="https://www.google.com/search?q=Here+Ever+After+Red+Hot+Chili+Peppers"><img align="left" width="48" height="48" src="./profile/covers/itunes-1608013512.svg" alt="Here Ever After のジャケット" /></a>
+  <a href="https://www.google.com/search?q=Here+Ever+After+Red+Hot+Chili+Peppers"><b>Here Ever After</b></a><br />
+  Red Hot Chili Peppers · 12/30 22:09
+</p>
+<p>
+  <a href="https://www.google.com/search?q=I.G.Y.+Donald+Fagen"><img align="left" width="48" height="48" src="./profile/covers/itunes-617827654.svg" alt="I.G.Y. のジャケット" /></a>
+  <a href="https://www.google.com/search?q=I.G.Y.+Donald+Fagen"><b>I.G.Y.</b></a><br />
+  Donald Fagen · 12/30 22:02
+</p>
+<p>
   <a href="https://www.google.com/search?q=Fragile+Laufey"><img align="left" width="48" height="48" src="./profile/covers/35700960815.svg" alt="Fragile のジャケット" /></a>
   <a href="https://www.google.com/search?q=Fragile+Laufey"><b>Fragile</b></a><br />
   Laufey · 12/30 21:58
-</p>
-<p>
-  <a href="https://www.google.com/search?q=%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%AB%E3%82%A6%E3%83%9C%E3%83%BC%E3%82%A4+%E3%82%B8%E3%83%A3%E3%83%9F%E3%83%AD%E3%82%AF%E3%83%AF%E3%82%A4"><img align="left" width="48" height="48" src="./profile/covers/itunes-600897136.svg" alt="スペース・カウボーイ のジャケット" /></a>
-  <a href="https://www.google.com/search?q=%E3%82%B9%E3%83%9A%E3%83%BC%E3%82%B9%E3%83%BB%E3%82%AB%E3%82%A6%E3%83%9C%E3%83%BC%E3%82%A4+%E3%82%B8%E3%83%A3%E3%83%9F%E3%83%AD%E3%82%AF%E3%83%AF%E3%82%A4"><b>スペース・カウボーイ</b></a><br />
-  ジャミロクワイ · 12/30 21:40
-</p>
-<p>
-  <a href="https://www.google.com/search?q=Feel+It+Still+Portugal+The+Man"><img align="left" width="48" height="48" src="./profile/covers/20655141558.svg" alt="Feel It Still のジャケット" /></a>
-  <a href="https://www.google.com/search?q=Feel+It+Still+Portugal+The+Man"><b>Feel It Still</b></a><br />
-  Portugal The Man · 12/30 21:37
 </p>
 <!-- recently-played:end -->
 
