@@ -17,9 +17,14 @@
 
 ### Apps
 <p>
-  <a href="https://tapvault.jp"><img align="left" width="48" height="48" src="./profile/apps/tapvault.png" alt="TapVault のアイコン" /></a>
-  <a href="https://tapvault.jp"><b>TapVault</b></a><br />
-  Password manager and snippets
+  <a href="https://relative-luminous-color-wheel.vercel.app"><img align="left" width="48" height="48" src="./profile/apps/color-wheel.png" alt="Relative Luminous Color Picker のアイコン" /></a>
+  <a href="https://relative-luminous-color-wheel.vercel.app"><b>Relative Luminous Color Picker</b></a><br />
+  Accessible color picker
+</p>
+<p>
+  <a href="https://prorsus.vercel.app"><img align="left" width="48" height="48" src="./profile/apps/pastable.png" alt="Pastable のアイコン" /></a>
+  <a href="https://prorsus.vercel.app"><b>Pastable</b></a><br />
+  Clean text from PDFs and images
 </p>
 <p>
   <a href="https://ballistics-audio.vercel.app"><img align="left" width="48" height="48" src="./profile/apps/ballistics.png" alt="Ballistics のアイコン" /></a>
@@ -32,14 +37,9 @@
   Print data check and proofing
 </p>
 <p>
-  <a href="https://relative-luminous-color-wheel.vercel.app"><img align="left" width="48" height="48" src="./profile/apps/color-wheel.png" alt="Relative Luminous Color Picker のアイコン" /></a>
-  <a href="https://relative-luminous-color-wheel.vercel.app"><b>Relative Luminous Color Picker</b></a><br />
-  Accessible color picker
-</p>
-<p>
-  <a href="https://prorsus.vercel.app"><img align="left" width="48" height="48" src="./profile/apps/pastable.png" alt="Pastable のアイコン" /></a>
-  <a href="https://prorsus.vercel.app"><b>Pastable</b></a><br />
-  Clean text from PDFs and images
+  <a href="https://tapvault.jp"><img align="left" width="48" height="48" src="./profile/apps/tapvault.png" alt="TapVault のアイコン" /></a>
+  <a href="https://tapvault.jp"><b>TapVault</b></a><br />
+  Password manager and snippets
 </p>
 
 ### Most Used Languages
