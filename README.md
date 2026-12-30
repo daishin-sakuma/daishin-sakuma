@@ -27,7 +27,7 @@
 ### Recently Played
 <!-- recently-played:start -->
 <p>
-  <img align="left" width="48" height="48" src="./profile/covers/none.svg" alt="" />
+  <img align="left" width="48" height="48" src="./profile/covers/itunes-600897136.svg" alt="" />
   <b>スペース・カウボーイ</b><br />
   ジャミロクワイ · 12/30 21:40
 </p>

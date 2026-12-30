@@ -22,17 +22,50 @@ async function get(url) {
 }
 
 // 角を丸めるために SVG で包む。<img> で読み込む SVG は外の画像を取りに行けないので、中に埋め込む。
-async function cover({ caa_id: id, caa_release_mbid: release } = {}) {
+async function embed(name, url) {
+  const res = await get(url);
+  if (!res.ok) return null;
+  const data = Buffer.from(await res.arrayBuffer()).toString("base64");
+  return { name, body: `<clipPath id="r"><rect width="48" height="48" rx="6"/></clipPath><image href="data:image/jpeg;base64,${data}" width="48" height="48" preserveAspectRatio="xMidYMid slice" clip-path="url(#r)"/>` };
+}
+
+async function fromCoverArtArchive({ mbid_mapping: mapping }) {
+  const { caa_id: id, caa_release_mbid: release } = mapping ?? {};
   if (!id || !release) return null;
-  try {
-    const res = await get(`https://coverartarchive.org/release/${release}/${id}-250.jpg`);
-    if (!res.ok) return null;
-    const data = Buffer.from(await res.arrayBuffer()).toString("base64");
-    return { name: `${Number(id)}.svg`, body: `<clipPath id="r"><rect width="48" height="48" rx="6"/></clipPath><image href="data:image/jpeg;base64,${data}" width="48" height="48" preserveAspectRatio="xMidYMid slice" clip-path="url(#r)"/>` };
-  } catch (error) {
-    console.warn(`ジャケットを取得できません: ${error.message}`);
-    return null;
+  return embed(`${Number(id)}.svg`, `https://coverartarchive.org/release/${release}/${id}-250.jpg`);
+}
+
+const normalize = (s) => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+const isJapanese = (s) => /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(s);
+
+// 「ジャミロクワイ」と「Jamiroquai」のように文字の種類が違うと比べられないので、検索の結果を信じる。
+export function matches(a, b) {
+  if (isJapanese(a) !== isJapanese(b)) return true;
+  const [x, y] = [normalize(a), normalize(b)];
+  return x !== "" && y !== "" && (x.includes(y) || y.includes(x));
+}
+
+// ListenBrainz が照合できない、カタカナ表記の洋楽などのための予備。
+async function fromITunes({ track_name: title, artist_name: artist }) {
+  const query = new URLSearchParams({ term: `${title} ${artist}`, country: "JP", media: "music", entity: "song", lang: "ja_jp", limit: "10" });
+  const res = await get(`https://itunes.apple.com/search?${query}`);
+  if (!res.ok) return null;
+  const { results } = await res.json();
+  const hit = results.find((r) => r.artworkUrl100 && matches(title, r.trackName) && matches(artist, r.artistName));
+  if (!hit) return null;
+  return embed(`itunes-${Number(hit.collectionId)}.svg`, hit.artworkUrl100.replace("100x100bb", "200x200bb"));
+}
+
+async function cover(track) {
+  for (const find of [fromCoverArtArchive, fromITunes]) {
+    try {
+      const art = await find(track);
+      if (art) return art;
+    } catch (error) {
+      console.warn(`ジャケットを取得できません: ${error.message}`);
+    }
   }
+  return NO_COVER;
 }
 
 const NO_COVER = {
@@ -77,7 +110,7 @@ async function main() {
       at,
       title: m.track_name,
       artist: m.artist_name,
-      art: (await cover(m.mbid_mapping ?? undefined)) ?? NO_COVER,
+      art: await cover(m),
     })),
   );
   const readme = await readFile(README, "utf8");
@@ -90,7 +123,7 @@ async function main() {
   for (const { art } of tracks) {
     await writeFile(`${COVERS}/${art.name}`, `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">${art.body}</svg>\n`);
   }
-  for (const t of tracks) console.log(`${date.format(t.at * 1000)} ${t.title} - ${t.artist} (${t.art === NO_COVER ? "ジャケットなし" : "ジャケットあり"})`);
+  for (const t of tracks) console.log(`${date.format(t.at * 1000)} ${t.title} - ${t.artist} (${t.art.name})`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) await main();
