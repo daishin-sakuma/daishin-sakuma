@@ -2,7 +2,7 @@ name: Update recently played
 
 on:
   schedule:
-    - cron: "11,41 * * * *" # 30 分おき
+    - cron: "55 * * * *" # 毎時 55 分（混雑で遅れにくい時刻）
   workflow_dispatch:
 
 concurrency:
