@@ -50,19 +50,19 @@
 ### Recently Played
 <!-- recently-played:start -->
 <p>
-  <a href="https://www.google.com/search?q=Here+Ever+After+Red+Hot+Chili+Peppers"><img align="left" width="48" height="48" src="./profile/covers/itunes-1608013512.svg" alt="Here Ever After のジャケット" /></a>
-  <a href="https://www.google.com/search?q=Here+Ever+After+Red+Hot+Chili+Peppers"><b>Here Ever After</b></a><br />
-  Red Hot Chili Peppers · 12/30 22:09
+  <a href="https://www.google.com/search?q=%E3%82%B9%E3%83%BB%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB+%E3%83%80%E3%82%A4%E3%82%A2%E3%83%8A%E3%83%BB%E3%82%AF%E3%83%A9%E3%83%BC%E3%83%AB"><img align="left" width="48" height="48" src="./profile/covers/itunes-1440791028.svg" alt="ス・ワンダフル のジャケット" /></a>
+  <a href="https://www.google.com/search?q=%E3%82%B9%E3%83%BB%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB+%E3%83%80%E3%82%A4%E3%82%A2%E3%83%8A%E3%83%BB%E3%82%AF%E3%83%A9%E3%83%BC%E3%83%AB"><b>ス・ワンダフル</b></a><br />
+  ダイアナ・クラール · 12/30 23:23
 </p>
 <p>
-  <a href="https://www.google.com/search?q=I.G.Y.+Donald+Fagen"><img align="left" width="48" height="48" src="./profile/covers/itunes-617827654.svg" alt="I.G.Y. のジャケット" /></a>
-  <a href="https://www.google.com/search?q=I.G.Y.+Donald+Fagen"><b>I.G.Y.</b></a><br />
-  Donald Fagen · 12/30 22:02
+  <a href="https://www.google.com/search?q=A+Sky+Full+of+Stars+%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%89%E3%83%97%E3%83%AC%E3%82%A4"><img align="left" width="48" height="48" src="./profile/covers/itunes-829909653.svg" alt="A Sky Full of Stars のジャケット" /></a>
+  <a href="https://www.google.com/search?q=A+Sky+Full+of+Stars+%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%89%E3%83%97%E3%83%AC%E3%82%A4"><b>A Sky Full of Stars</b></a><br />
+  コールドプレイ · 12/30 22:20
 </p>
 <p>
-  <a href="https://www.google.com/search?q=Fragile+Laufey"><img align="left" width="48" height="48" src="./profile/covers/35700960815.svg" alt="Fragile のジャケット" /></a>
-  <a href="https://www.google.com/search?q=Fragile+Laufey"><b>Fragile</b></a><br />
-  Laufey · 12/30 21:58
+  <a href="https://www.google.com/search?q=%E3%82%A4%E3%83%83%E3%83%84%E3%83%BB%E3%82%A2%E3%83%BB%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB%E3%83%BB%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%BB%E3%83%95%E3%82%A9%E3%83%BC%E3%83%BB%E3%83%A9%E3%83%B4+%E3%83%8E%E3%83%A9%E3%83%BB%E3%82%B8%E3%83%A7%E3%83%BC%E3%83%B3%E3%82%BA"><img align="left" width="48" height="48" src="./profile/covers/itunes-1440878287.svg" alt="イッツ・ア・ワンダフル・タイム・フォー・ラヴ のジャケット" /></a>
+  <a href="https://www.google.com/search?q=%E3%82%A4%E3%83%83%E3%83%84%E3%83%BB%E3%82%A2%E3%83%BB%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB%E3%83%BB%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%BB%E3%83%95%E3%82%A9%E3%83%BC%E3%83%BB%E3%83%A9%E3%83%B4+%E3%83%8E%E3%83%A9%E3%83%BB%E3%82%B8%E3%83%A7%E3%83%BC%E3%83%B3%E3%82%BA"><b>イッツ・ア・ワンダフル・タイム・フォー・ラヴ</b></a><br />
+  ノラ・ジョーンズ · 12/30 22:17
 </p>
 <!-- recently-played:end -->
 
