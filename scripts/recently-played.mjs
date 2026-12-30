@@ -89,7 +89,7 @@ export function render(tracks) {
   return tracks
     .map(
       (t) => `<p>
-  <a href="${esc(searchUrl(t))}"><img align="left" width="48" height="48" src="./${COVERS}/${t.art.name}" alt="" /></a>
+  <a href="${esc(searchUrl(t))}"><img align="left" width="48" height="48" src="./${COVERS}/${t.art.name}" alt="${esc(t.title)} のジャケット" /></a>
   <a href="${esc(searchUrl(t))}"><b>${esc(t.title)}</b></a><br />
   ${esc(t.artist)} · ${date.format(t.at * 1000)}
 </p>`,
