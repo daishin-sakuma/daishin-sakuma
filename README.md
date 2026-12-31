@@ -16,8 +16,8 @@
   Accessible color picker
 </p>
 <p>
-  <a href="https://prorsus.vercel.app"><img align="left" width="48" height="48" src="./profile/apps/pastable.png" alt="Pastable のアイコン" /></a>
-  <a href="https://prorsus.vercel.app"><b>Pastable</b></a><br />
+  <a href="https://prorsus.vercel.app"><img align="left" width="48" height="48" src="./profile/apps/pastable.png" alt="Pastable. のアイコン" /></a>
+  <a href="https://prorsus.vercel.app"><b>Pastable.</b></a><br />
   Clean text from PDFs and images
 </p>
 <p>
