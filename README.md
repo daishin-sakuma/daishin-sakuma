@@ -44,34 +44,34 @@
 ### Recently Played
 <!-- recently-played:start -->
 <p>
-  <a href="https://www.google.com/search?q=%27S+Wonderful+Diana+Krall"><img align="left" width="48" height="48" src="./profile/covers/itunes-1440791028.svg" alt="'S Wonderful のジャケット" /></a>
-  <a href="https://www.google.com/search?q=%27S+Wonderful+Diana+Krall"><b>'S Wonderful</b></a><br />
-  Diana Krall · 12/30 23:23
+  <a href="https://www.google.com/search?q=Turn+It+Up+a%E5%AD%90"><img align="left" width="48" height="48" src="./profile/covers/45543585220.svg" alt="Turn It Up のジャケット" /></a>
+  <a href="https://www.google.com/search?q=Turn+It+Up+a%E5%AD%90"><b>Turn It Up</b></a><br />
+  a子 · 12/31 14:46
 </p>
 <p>
-  <a href="https://www.google.com/search?q=A+Sky+Full+of+Stars+Coldplay"><img align="left" width="48" height="48" src="./profile/covers/itunes-829909653.svg" alt="A Sky Full of Stars のジャケット" /></a>
-  <a href="https://www.google.com/search?q=A+Sky+Full+of+Stars+Coldplay"><b>A Sky Full of Stars</b></a><br />
-  Coldplay · 12/30 22:20
+  <a href="https://www.google.com/search?q=Feel+It+Still+Portugal.+The+Man"><img align="left" width="48" height="48" src="./profile/covers/20655141558.svg" alt="Feel It Still のジャケット" /></a>
+  <a href="https://www.google.com/search?q=Feel+It+Still+Portugal.+The+Man"><b>Feel It Still</b></a><br />
+  Portugal. The Man · 12/31 14:43
 </p>
 <p>
-  <a href="https://www.google.com/search?q=It%27s+a+Wonderful+Time+For+Love+Norah+Jones"><img align="left" width="48" height="48" src="./profile/covers/itunes-1440878287.svg" alt="It's a Wonderful Time For Love のジャケット" /></a>
-  <a href="https://www.google.com/search?q=It%27s+a+Wonderful+Time+For+Love+Norah+Jones"><b>It's a Wonderful Time For Love</b></a><br />
-  Norah Jones · 12/30 22:17
-</p>
-<p>
-  <a href="https://www.google.com/search?q=Virtual+Insanity+Jamiroquai"><img align="left" width="48" height="48" src="./profile/covers/itunes-1641921532.svg" alt="Virtual Insanity のジャケット" /></a>
-  <a href="https://www.google.com/search?q=Virtual+Insanity+Jamiroquai"><b>Virtual Insanity</b></a><br />
-  Jamiroquai · 12/30 22:13
-</p>
-<p>
-  <a href="https://www.google.com/search?q=Here+Ever+After+Red+Hot+Chili+Peppers"><img align="left" width="48" height="48" src="./profile/covers/itunes-1608013512.svg" alt="Here Ever After のジャケット" /></a>
-  <a href="https://www.google.com/search?q=Here+Ever+After+Red+Hot+Chili+Peppers"><b>Here Ever After</b></a><br />
-  Red Hot Chili Peppers · 12/30 22:09
-</p>
-<p>
-  <a href="https://www.google.com/search?q=I.G.Y.+Donald+Fagen"><img align="left" width="48" height="48" src="./profile/covers/itunes-617827654.svg" alt="I.G.Y. のジャケット" /></a>
+  <a href="https://www.google.com/search?q=I.G.Y.+Donald+Fagen"><img align="left" width="48" height="48" src="./profile/covers/38411110442.svg" alt="I.G.Y. のジャケット" /></a>
   <a href="https://www.google.com/search?q=I.G.Y.+Donald+Fagen"><b>I.G.Y.</b></a><br />
-  Donald Fagen · 12/30 22:02
+  Donald Fagen · 12/31 14:34
+</p>
+<p>
+  <a href="https://www.google.com/search?q=Eddie+Red+Hot+Chili+Peppers"><img align="left" width="48" height="48" src="./profile/covers/itunes-1640116126.svg" alt="Eddie のジャケット" /></a>
+  <a href="https://www.google.com/search?q=Eddie+Red+Hot+Chili+Peppers"><b>Eddie</b></a><br />
+  Red Hot Chili Peppers · 12/31 14:28
+</p>
+<p>
+  <a href="https://www.google.com/search?q=Black+Summer+Red+Hot+Chili+Peppers"><img align="left" width="48" height="48" src="./profile/covers/itunes-1608013512.svg" alt="Black Summer のジャケット" /></a>
+  <a href="https://www.google.com/search?q=Black+Summer+Red+Hot+Chili+Peppers"><b>Black Summer</b></a><br />
+  Red Hot Chili Peppers · 12/31 14:24
+</p>
+<p>
+  <a href="https://www.google.com/search?q=Ride+Lana+Del+Rey"><img align="left" width="48" height="48" src="./profile/covers/none.svg" alt="Ride のジャケット" /></a>
+  <a href="https://www.google.com/search?q=Ride+Lana+Del+Rey"><b>Ride</b></a><br />
+  Lana Del Rey · 12/31 14:18
 </p>
 <!-- recently-played:end -->
 
