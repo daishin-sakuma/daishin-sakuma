@@ -64,6 +64,21 @@
   <a href="https://www.google.com/search?q=It%27s+a+Wonderful+Time+For+Love+Norah+Jones"><b>It's a Wonderful Time For Love</b></a><br />
   Norah Jones · 12/30 22:17
 </p>
+<p>
+  <a href="https://www.google.com/search?q=Virtual+Insanity+Jamiroquai"><img align="left" width="48" height="48" src="./profile/covers/itunes-1641921532.svg" alt="Virtual Insanity のジャケット" /></a>
+  <a href="https://www.google.com/search?q=Virtual+Insanity+Jamiroquai"><b>Virtual Insanity</b></a><br />
+  Jamiroquai · 12/30 22:13
+</p>
+<p>
+  <a href="https://www.google.com/search?q=Here+Ever+After+Red+Hot+Chili+Peppers"><img align="left" width="48" height="48" src="./profile/covers/itunes-1608013512.svg" alt="Here Ever After のジャケット" /></a>
+  <a href="https://www.google.com/search?q=Here+Ever+After+Red+Hot+Chili+Peppers"><b>Here Ever After</b></a><br />
+  Red Hot Chili Peppers · 12/30 22:09
+</p>
+<p>
+  <a href="https://www.google.com/search?q=I.G.Y.+Donald+Fagen"><img align="left" width="48" height="48" src="./profile/covers/itunes-617827654.svg" alt="I.G.Y. のジャケット" /></a>
+  <a href="https://www.google.com/search?q=I.G.Y.+Donald+Fagen"><b>I.G.Y.</b></a><br />
+  Donald Fagen · 12/30 22:02
+</p>
 <!-- recently-played:end -->
 
 ### Portfolio
