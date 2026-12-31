@@ -69,7 +69,7 @@
   Red Hot Chili Peppers · 12/31 14:24
 </p>
 <p>
-  <a href="https://www.google.com/search?q=Ride+Lana+Del+Rey"><img align="left" width="48" height="48" src="./profile/covers/none.svg" alt="Ride のジャケット" /></a>
+  <a href="https://www.google.com/search?q=Ride+Lana+Del+Rey"><img align="left" width="48" height="48" src="./profile/covers/itunes-1442579463.svg" alt="Ride のジャケット" /></a>
   <a href="https://www.google.com/search?q=Ride+Lana+Del+Rey"><b>Ride</b></a><br />
   Lana Del Rey · 12/31 14:18
 </p>

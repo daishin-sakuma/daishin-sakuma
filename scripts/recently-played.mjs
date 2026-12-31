@@ -43,12 +43,26 @@ const getJson = (url) =>
 
 // iTunes の日本の検索は、カタカナ表記でも洋楽を見つけられる。
 async function searchITunes(title, artist) {
-  const query = new URLSearchParams({ term: `${title} ${artist}`, country: "JP", media: "music", entity: "song", lang: "ja_jp", limit: "10" });
+  const store = { country: "JP", lang: "ja_jp" };
+  const rate = (hits) =>
+    hits
+      .map((hit) => ({ hit, sameTitle: compare(stripNote(title), stripNote(hit.trackName ?? "")), sameArtist: compare(artist, hit.artistName ?? "") }))
+      .filter((r) => r.sameTitle !== false && r.sameArtist !== false);
+  const query = new URLSearchParams({ term: `${title} ${artist}`, media: "music", entity: "song", limit: "10", ...store });
   const results = (await getJson(`https://itunes.apple.com/search?${query}`))?.results ?? [];
-  const usable = results
-    .map((hit) => ({ hit, sameTitle: compare(stripNote(title), stripNote(hit.trackName ?? "")), sameArtist: compare(artist, hit.artistName ?? "") }))
-    .filter((r) => r.sameTitle !== false && r.sameArtist !== false);
-  const best = usable.find((r) => r.sameTitle) ?? usable[0];
+  let usable = rate(results);
+  if (!usable.some((r) => r.sameTitle)) {
+    // 検索は人気の順に返すので、「Ride」のような短い曲名は、同じアーティストの他の曲に埋もれる。
+    // 検索結果にいちばん多く出てきたアーティストの、曲の一覧から探す。
+    const counts = new Map();
+    for (const hit of results) if (hit.artistId && compare(artist, hit.artistName ?? "")) counts.set(hit.artistId, (counts.get(hit.artistId) ?? 0) + 1);
+    const [id] = [...counts].sort((a, b) => b[1] - a[1])[0] ?? [];
+    const songs = id ? ((await getJson(`https://itunes.apple.com/lookup?${new URLSearchParams({ id, entity: "song", limit: "200", ...store })}`))?.results ?? []) : [];
+    usable = [...rate(songs.filter((hit) => hit.wrapperType === "track")).filter((r) => r.sameTitle), ...usable];
+  }
+  // 音の近さだけで選ぶと別の曲を拾うことがあるので、同じ綴りの曲を先に選ぶ。
+  const sameSpelling = (r) => normalize(stripNote(r.hit.trackName ?? "")) === normalize(stripNote(title));
+  const best = usable.find(sameSpelling) ?? usable.find((r) => r.sameTitle) ?? usable[0];
   if (!best) return null;
   // 日本だけで配信されている版は US の情報がないので、同じ曲の別の版も控えておく。
   const others = usable.filter((r) => r !== best && r.sameTitle && r.sameArtist);
@@ -203,15 +217,20 @@ async function main() {
   const tracks = [];
   for (const { listened_at: at, track_metadata: m } of listens) {
     const key = [m.track_name, m.artist_name, m.mbid_mapping?.recording_mbid ?? ""].join("\t");
-    let entry = next[key] ?? cache[key];
-    if (!entry || !files.has(entry.cover)) {
-      const { title, artist, art, complete } = await resolve(m);
-      await writeFile(`${COVERS}/${art.name}`, `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">${art.body}</svg>\n`);
-      files.add(art.name);
-      entry = { title, artist, cover: art.name };
-      if (complete) next[key] = entry;
-    } else {
-      next[key] = entry;
+    let entry = next[key];
+    if (!entry) {
+      const old = cache[key];
+      // ジャケットが見つからなかった曲は、次の実行でもう一度探す。
+      if (!old || !files.has(old.cover) || old.cover === NO_COVER.name) {
+        const { title, artist, art, complete } = await resolve(m);
+        await writeFile(`${COVERS}/${art.name}`, `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">${art.body}</svg>\n`);
+        files.add(art.name);
+        // 探し直しが通信の失敗で終わったら、前に調べた表記を残す。
+        entry = complete || !old ? { title, artist, cover: art.name } : { ...old, cover: art.name };
+        if (complete || old) next[key] = entry;
+      } else {
+        entry = next[key] = old;
+      }
     }
     tracks.push({ at, ...entry });
   }
