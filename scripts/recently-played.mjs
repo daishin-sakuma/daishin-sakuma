@@ -12,14 +12,14 @@ const END = "<!-- recently-played:end -->";
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function get(url) {
+async function get(url, read = (res) => res) {
   for (let attempt = 1; ; attempt++) {
     try {
       const res = await fetch(url, {
         headers: { "user-agent": "profile-recently-played/1.0" },
         signal: AbortSignal.timeout(20000),
       });
-      if (res.ok || res.status === 404) return res;
+      if (res.ok || res.status === 404) return await read(res);
       const wait = Number(res.headers.get("retry-after")) * 1000 || 0; // 待つ秒数を指定されたら従う
       throw Object.assign(new Error(`${res.status} ${url}`), { wait });
     } catch (error) {
@@ -29,10 +29,17 @@ async function get(url) {
   }
 }
 
-async function getJson(url) {
-  const res = await get(url);
-  return res.ok ? res.json() : null;
-}
+// 混雑したサーバーは、200 のまま HTML のページを返すことがある。それも失敗とみなして取り直す。
+const getJson = (url) =>
+  get(url, async (res) => {
+    if (!res.ok) return null;
+    const text = await res.text();
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new Error(`JSON ではない応答 ${url} ${text.replace(/<(style|script)[\s\S]*?<\/\1>|<[^>]*>|\s+/g, " ").trim().slice(0, 200)}`);
+    }
+  });
 
 // iTunes の日本の検索は、カタカナ表記でも洋楽を見つけられる。
 async function searchITunes(title, artist) {
