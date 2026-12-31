@@ -9,12 +9,6 @@
   <img src="https://img.shields.io/badge/Logic%20Pro%20X-6E6E73?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTIgMGExMiAxMiAwIDEgMCAwIDI0YTEyIDEyIDAgMSAwIDAtMjR6TTEyIDMuNDAwMDAwMDAwMDAwMDAwNGE4LjYgOC42IDAgMSAwIDAgMTcuMmE4LjYgOC42IDAgMSAwIDAtMTcuMnpNMTIgNWE3IDcgMCAxIDAgMCAxNGE3IDcgMCAxIDAgMC0xNHpNMTIgOS44YTIuMiAyLjIgMCAxIDAgMCA0LjRhMi4yIDIuMiAwIDEgMCAwLTQuNHoiLz48L3N2Zz4%3D" alt="Logic Pro X" />
 </p>
 
-### Development
-<p>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white" alt="CSS3" />
-</p>
-
 ### Apps
 <p>
   <a href="https://relative-luminous-color-wheel.vercel.app"><img align="left" width="48" height="48" src="./profile/apps/color-wheel.png" alt="Relative Luminous Color Picker のアイコン" /></a>
