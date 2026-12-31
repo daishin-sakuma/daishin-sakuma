@@ -3,7 +3,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { compare, isJapanese, normalize, stripNote } from "./names.mjs";
 
-const COUNT = 3;
+const COUNT = 6;
 const README = "README.md";
 const COVERS = "profile/covers";
 const CACHE = "profile/recently-played.json";
