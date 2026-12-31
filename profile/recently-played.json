@@ -1,1 +1,17 @@
-{}
+{
+  "ス・ワンダフル\tダイアナ・クラール\t": {
+    "title": "'S Wonderful",
+    "artist": "Diana Krall",
+    "cover": "itunes-1440791028.svg"
+  },
+  "A Sky Full of Stars\tコールドプレイ\t": {
+    "title": "A Sky Full of Stars",
+    "artist": "Coldplay",
+    "cover": "itunes-829909653.svg"
+  },
+  "イッツ・ア・ワンダフル・タイム・フォー・ラヴ\tノラ・ジョーンズ\t": {
+    "title": "It's a Wonderful Time For Love",
+    "artist": "Norah Jones",
+    "cover": "itunes-1440878287.svg"
+  }
+}

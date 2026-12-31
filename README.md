@@ -50,19 +50,19 @@
 ### Recently Played
 <!-- recently-played:start -->
 <p>
-  <a href="https://www.google.com/search?q=%E3%82%B9%E3%83%BB%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB+%E3%83%80%E3%82%A4%E3%82%A2%E3%83%8A%E3%83%BB%E3%82%AF%E3%83%A9%E3%83%BC%E3%83%AB"><img align="left" width="48" height="48" src="./profile/covers/itunes-1440791028.svg" alt="ス・ワンダフル のジャケット" /></a>
-  <a href="https://www.google.com/search?q=%E3%82%B9%E3%83%BB%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB+%E3%83%80%E3%82%A4%E3%82%A2%E3%83%8A%E3%83%BB%E3%82%AF%E3%83%A9%E3%83%BC%E3%83%AB"><b>ス・ワンダフル</b></a><br />
-  ダイアナ・クラール · 12/30 23:23
+  <a href="https://www.google.com/search?q=%27S+Wonderful+Diana+Krall"><img align="left" width="48" height="48" src="./profile/covers/itunes-1440791028.svg" alt="'S Wonderful のジャケット" /></a>
+  <a href="https://www.google.com/search?q=%27S+Wonderful+Diana+Krall"><b>'S Wonderful</b></a><br />
+  Diana Krall · 12/30 23:23
 </p>
 <p>
-  <a href="https://www.google.com/search?q=A+Sky+Full+of+Stars+%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%89%E3%83%97%E3%83%AC%E3%82%A4"><img align="left" width="48" height="48" src="./profile/covers/itunes-829909653.svg" alt="A Sky Full of Stars のジャケット" /></a>
-  <a href="https://www.google.com/search?q=A+Sky+Full+of+Stars+%E3%82%B3%E3%83%BC%E3%83%AB%E3%83%89%E3%83%97%E3%83%AC%E3%82%A4"><b>A Sky Full of Stars</b></a><br />
-  コールドプレイ · 12/30 22:20
+  <a href="https://www.google.com/search?q=A+Sky+Full+of+Stars+Coldplay"><img align="left" width="48" height="48" src="./profile/covers/itunes-829909653.svg" alt="A Sky Full of Stars のジャケット" /></a>
+  <a href="https://www.google.com/search?q=A+Sky+Full+of+Stars+Coldplay"><b>A Sky Full of Stars</b></a><br />
+  Coldplay · 12/30 22:20
 </p>
 <p>
-  <a href="https://www.google.com/search?q=%E3%82%A4%E3%83%83%E3%83%84%E3%83%BB%E3%82%A2%E3%83%BB%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB%E3%83%BB%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%BB%E3%83%95%E3%82%A9%E3%83%BC%E3%83%BB%E3%83%A9%E3%83%B4+%E3%83%8E%E3%83%A9%E3%83%BB%E3%82%B8%E3%83%A7%E3%83%BC%E3%83%B3%E3%82%BA"><img align="left" width="48" height="48" src="./profile/covers/itunes-1440878287.svg" alt="イッツ・ア・ワンダフル・タイム・フォー・ラヴ のジャケット" /></a>
-  <a href="https://www.google.com/search?q=%E3%82%A4%E3%83%83%E3%83%84%E3%83%BB%E3%82%A2%E3%83%BB%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB%E3%83%BB%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%BB%E3%83%95%E3%82%A9%E3%83%BC%E3%83%BB%E3%83%A9%E3%83%B4+%E3%83%8E%E3%83%A9%E3%83%BB%E3%82%B8%E3%83%A7%E3%83%BC%E3%83%B3%E3%82%BA"><b>イッツ・ア・ワンダフル・タイム・フォー・ラヴ</b></a><br />
-  ノラ・ジョーンズ · 12/30 22:17
+  <a href="https://www.google.com/search?q=It%27s+a+Wonderful+Time+For+Love+Norah+Jones"><img align="left" width="48" height="48" src="./profile/covers/itunes-1440878287.svg" alt="It's a Wonderful Time For Love のジャケット" /></a>
+  <a href="https://www.google.com/search?q=It%27s+a+Wonderful+Time+For+Love+Norah+Jones"><b>It's a Wonderful Time For Love</b></a><br />
+  Norah Jones · 12/30 22:17
 </p>
 <!-- recently-played:end -->
 
