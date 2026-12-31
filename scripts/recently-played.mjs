@@ -20,10 +20,11 @@ async function get(url) {
         signal: AbortSignal.timeout(20000),
       });
       if (res.ok || res.status === 404) return res;
-      throw new Error(`${res.status} ${url}`);
+      const wait = Number(res.headers.get("retry-after")) * 1000 || 0; // 待つ秒数を指定されたら従う
+      throw Object.assign(new Error(`${res.status} ${url}`), { wait });
     } catch (error) {
-      if (attempt === 4) throw error;
-      await sleep(attempt * 4000);
+      if (attempt === 4 || error.wait > 60000) throw error;
+      await sleep(Math.max(attempt * 4000, error.wait ?? 0));
     }
   }
 }
@@ -40,11 +41,34 @@ async function searchITunes(title, artist) {
   const usable = results
     .map((hit) => ({ hit, sameTitle: compare(stripNote(title), stripNote(hit.trackName ?? "")), sameArtist: compare(artist, hit.artistName ?? "") }))
     .filter((r) => r.sameTitle !== false && r.sameArtist !== false);
-  return usable.find((r) => r.sameTitle) ?? usable[0] ?? null;
+  const best = usable.find((r) => r.sameTitle) ?? usable[0];
+  if (!best) return null;
+  // 日本だけで配信されている版は US の情報がないので、同じ曲の別の版も控えておく。
+  const others = usable.filter((r) => r !== best && r.sameTitle && r.sameArtist);
+  return { ...best, ids: [best, ...others].map((r) => r.hit.trackId) };
 }
 
-// MusicBrainz のアーティスト名は原語で書かれている。国が分からなければ null を返す。
-async function findArtist(name) {
+// Wikidata から、MusicBrainz の ID（P434）を持つ項目、つまり音楽のアーティストだけを探す。
+async function findOnWikidata(name) {
+  const api = (params) => getJson(`https://www.wikidata.org/w/api.php?${new URLSearchParams({ format: "json", ...params })}`);
+  const srsearch = `haswbstatement:P434 "${name.replace(/["\\]/g, " ")}"`;
+  const ids = (await api({ action: "query", list: "search", srsearch, srlimit: "10" }))?.query?.search?.map((r) => r.title) ?? [];
+  if (ids.length === 0) return null;
+  const { entities = {} } = (await api({ action: "wbgetentities", ids: ids.join("|"), props: "labels|aliases|claims", languages: "ja|en|mul" })) ?? {};
+  for (const { labels = {}, aliases = {}, claims = {} } of ids.map((id) => entities[id] ?? {})) {
+    const names = [...Object.values(labels), ...Object.values(aliases).flat()].map((n) => n.value);
+    if (!names.some((n) => normalize(n) === normalize(name))) continue;
+    // 国籍（P27）、グループの出身国（P495）、国（P17）
+    const countries = ["P27", "P495", "P17"].flatMap((p) => claims[p] ?? []).map((c) => c.mainsnak.datavalue?.value.id).filter(Boolean);
+    if (countries.includes("Q17")) return { japanese: true };
+    const label = (labels.en ?? labels.mul)?.value;
+    if (countries.length > 0 && label) return { japanese: false, name: label };
+  }
+  return null;
+}
+
+// MusicBrainz のアーティスト名は原語で書かれている。混雑でよく失敗するので、Wikidata で分からなかったときだけ使う。
+async function findOnMusicBrainz(name) {
   await sleep(1100); // 1 秒に 1 回までの決まり
   const phrase = `"${name.replace(/["\\]/g, " ")}"`;
   const query = new URLSearchParams({ query: `artist:${phrase} OR alias:${phrase}`, fmt: "json", limit: "10" });
@@ -58,16 +82,25 @@ async function findArtist(name) {
 // 海外のアーティストだと確かめられた曲だけ、原語の表記にする。
 async function originalNames(title, artist, found) {
   if (!isJapanese(title) && !isJapanese(artist)) return { title, artist };
-  const us = found && (await getJson(`https://itunes.apple.com/lookup?id=${found.hit.trackId}&country=US`))?.results?.[0];
+  const us = found && (await getJson(`https://itunes.apple.com/lookup?id=${found.ids.join(",")}&country=US`))?.results?.[0];
   const first = (s) => s.split(/\s*(?:&|,|、|×|\bfeat\.?|\bwith\b)\s*/i)[0];
-  let origin = await findArtist(artist);
-  let name = origin?.name;
-  for (const other of new Set([us?.artistName, first(artist), us && first(us.artistName)])) {
-    if (origin) break;
-    if (!other || other === artist) continue;
-    origin = await findArtist(other);
-    name = us?.artistName;
+  // 曲に書かれた名前で見つからなければ、US での名前や、共演の 1 人目の名前でも探す。
+  const names = [...new Set([artist, us?.artistName, first(artist), us && first(us.artistName)])].filter(Boolean);
+  let origin = null;
+  let name = null;
+  let failure = null;
+  for (const find of [findOnWikidata, findOnMusicBrainz]) {
+    for (const other of names) {
+      if (origin) break;
+      try {
+        origin = await find(other);
+        name = other === artist ? origin?.name : us?.artistName;
+      } catch (error) {
+        failure = error;
+      }
+    }
   }
+  if (!origin && failure) throw failure; // 次の実行でもう一度調べる
   if (!origin || origin.japanese) return { title, artist };
   const candidate = found?.sameTitle ? [us?.trackName, found.hit.trackName].find((t) => t && !isJapanese(t)) : null;
   return {
