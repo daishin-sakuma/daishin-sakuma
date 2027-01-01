@@ -44,6 +44,16 @@
 ### Recently Played
 <!-- recently-played:start -->
 <p>
+  <a href="https://www.google.com/search?q=Fragile+Laufey"><img align="left" width="48" height="48" src="./profile/covers/35700960815.svg" alt="Fragile のジャケット" /></a>
+  <a href="https://www.google.com/search?q=Fragile+Laufey"><b>Fragile</b></a><br />
+  Laufey · 1/1 8:56
+</p>
+<p>
+  <a href="https://www.google.com/search?q=Sinfonia+domestica%2C+Op.+53%3A+Thema+I.+Bewegt+-+Thema+II.+Sehr+lebhaft+-+Thema+III.+Ruhig+Herbert+von+Karajan"><img align="left" width="48" height="48" src="./profile/covers/itunes-1874201663.svg" alt="Sinfonia domestica, Op. 53: Thema I. Bewegt - Thema II. Sehr lebhaft - Thema III. Ruhig のジャケット" /></a>
+  <a href="https://www.google.com/search?q=Sinfonia+domestica%2C+Op.+53%3A+Thema+I.+Bewegt+-+Thema+II.+Sehr+lebhaft+-+Thema+III.+Ruhig+Herbert+von+Karajan"><b>Sinfonia domestica, Op. 53: Thema I. Bewegt - Thema II. Sehr lebhaft - Thema III. Ruhig</b></a><br />
+  Herbert von Karajan · 1/1 8:49
+</p>
+<p>
   <a href="https://www.google.com/search?q=Turn+It+Up+a%E5%AD%90"><img align="left" width="48" height="48" src="./profile/covers/45543585220.svg" alt="Turn It Up のジャケット" /></a>
   <a href="https://www.google.com/search?q=Turn+It+Up+a%E5%AD%90"><b>Turn It Up</b></a><br />
   a子 · 12/31 14:46
@@ -62,16 +72,6 @@
   <a href="https://www.google.com/search?q=Eddie+Red+Hot+Chili+Peppers"><img align="left" width="48" height="48" src="./profile/covers/itunes-1640116126.svg" alt="Eddie のジャケット" /></a>
   <a href="https://www.google.com/search?q=Eddie+Red+Hot+Chili+Peppers"><b>Eddie</b></a><br />
   Red Hot Chili Peppers · 12/31 14:28
-</p>
-<p>
-  <a href="https://www.google.com/search?q=Black+Summer+Red+Hot+Chili+Peppers"><img align="left" width="48" height="48" src="./profile/covers/itunes-1608013512.svg" alt="Black Summer のジャケット" /></a>
-  <a href="https://www.google.com/search?q=Black+Summer+Red+Hot+Chili+Peppers"><b>Black Summer</b></a><br />
-  Red Hot Chili Peppers · 12/31 14:24
-</p>
-<p>
-  <a href="https://www.google.com/search?q=Ride+Lana+Del+Rey"><img align="left" width="48" height="48" src="./profile/covers/itunes-1442579463.svg" alt="Ride のジャケット" /></a>
-  <a href="https://www.google.com/search?q=Ride+Lana+Del+Rey"><b>Ride</b></a><br />
-  Lana Del Rey · 12/31 14:18
 </p>
 <!-- recently-played:end -->
 

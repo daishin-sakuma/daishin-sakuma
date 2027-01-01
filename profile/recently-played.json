@@ -1,4 +1,14 @@
 {
+  "Fragile\tLaufey\t05e40a4f-704d-4f4d-b39f-62508fcf5d57": {
+    "title": "Fragile",
+    "artist": "Laufey",
+    "cover": "35700960815.svg"
+  },
+  "Sinfonia domestica, Op. 53: Thema I. Bewegt - Thema II. Sehr lebhaft - Thema III. Ruhig\tヘルベルト・フォン・カラヤン\t": {
+    "title": "Sinfonia domestica, Op. 53: Thema I. Bewegt - Thema II. Sehr lebhaft - Thema III. Ruhig",
+    "artist": "Herbert von Karajan",
+    "cover": "itunes-1874201663.svg"
+  },
   "Turn It Up\ta子\t07877db9-885a-4394-9e6a-0b181f7ce7b2": {
     "title": "Turn It Up",
     "artist": "a子",
@@ -18,15 +28,5 @@
     "title": "Eddie",
     "artist": "Red Hot Chili Peppers",
     "cover": "itunes-1640116126.svg"
-  },
-  "Black Summer\tレッド・ホット・チリ・ペッパーズ\t": {
-    "title": "Black Summer",
-    "artist": "Red Hot Chili Peppers",
-    "cover": "itunes-1608013512.svg"
-  },
-  "Ride\tラナ・デル・レイ\t": {
-    "title": "Ride",
-    "artist": "Lana Del Rey",
-    "cover": "itunes-1442579463.svg"
   }
 }
