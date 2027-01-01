@@ -33,7 +33,7 @@
 <p>
   <a href="https://tapvault.jp"><img align="left" width="48" height="48" src="./profile/apps/tapvault.png" alt="TapVault のアイコン" /></a>
   <a href="https://tapvault.jp"><b>TapVault</b></a><br />
-  Password manager and snippets
+  Password manager and snippets · <a href="https://chromewebstore.google.com/detail/tapvault/gnfcchgjondeihdppheededcafgclmia">Chrome extension</a>
 </p>
 
 ### Most Used Languages
